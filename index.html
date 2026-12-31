@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olivia Krahn — Child &amp; Youth Care Portfolio</title>
+
+  <!-- Fonts: Fraunces (editorial headings) & Inter (clean UI/body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F5F0',
+            creamAlt: '#EFECE4',
+            sage: {
+              50: '#F2F6F4',
+              100: '#E6EFE9',
+              200: '#C8D8CE',
+              500: '#7A9A87',
+              600: '#648571',
+              700: '#4E6B5A',
+              800: '#395043',
+            },
+            slateCharcoal: '#24302B',
+            mutedSlate: '#52605A',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F5F0;
+      color: #24302B;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    h1, h2, h3, .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    :focus-visible {
+      outline: 2px solid #4E6B5A;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage-200 selection:text-slateCharcoal">
+  <!-- Skip Link -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-sage-700 focus:px-4 py-2.5 text-sm font-medium text-white"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Toast Feedback -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed right-4 bottom-4 z-50 translate-y-4 rounded-2xl border border-sage-200 bg-slateCharcoal px-4 py-3 text-sm font-medium text-cream opacity-0 shadow-lg transition duration-200"
+  ></div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-sage-200/80 bg-cream/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <button
+        type="button"
+        data-page="home"
+        class="flex items-center gap-2.5 rounded-xl py-1 pr-2 text-left"
+      >
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage-700 text-sm font-semibold text-cream">
+          OK
+        </span>
+        <div class="leading-tight">
+          <span class="block text-sm font-semibold text-slateCharcoal">Olivia Krahn</span>
+          <span class="block text-xs text-mutedSlate">CYC Portfolio</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary" class="hidden items-center gap-1 lg:flex">
+        <button type="button" data-page="home" class="nav-page-btn rounded-xl px-3 py-2 text-sm font-medium text-mutedSlate transition hover:bg-sage-100 hover:text-slateCharcoal">Home</button>
+        <button type="button" data-page="academics" class="nav-page-btn rounded-xl px-3 py-2 text-sm font-medium text-mutedSlate transition hover:bg-sage-100 hover:text-slateCharcoal">Academics</button>
+        <button type="button" data-page="level-4" class="nav-page-btn rounded-xl px-3 py-2 text-sm font-medium text-mutedSlate transition hover:bg-sage-100 hover:text-slateCharcoal">Level IV Practicum</button>
+        <button type="button" data-page="training" class="nav-page-btn rounded-xl px-3 py-2 text-sm font-medium text-mutedSlate transition hover:bg-sage-100 hover:text-slateCharcoal">Certifications</button>
+        <button type="button" data-page="experience" class="nav-page-btn rounded-xl px-3 py-2 text-sm font-medium text-mutedSlate transition hover:bg-sage-100 hover:text-slateCharcoal">Work &amp; Community</button>
+
+        <!-- Pages Dropdown -->
+        <div class="relative ml-1">
+          <button
+            id="pages-dropdown-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="pages-dropdown"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-sage-700 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-sage-800"
+          >
+            <span>Pages (10)</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div
+            id="pages-dropdown"
+            role="menu"
+            class="hidden absolute right-0 mt-2 w-64 rounded-2xl border border-sage-200 bg-white p-2 shadow-xl"
+          >
+            <button type="button" data-page="home" class="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-slateCharcoal hover:bg-sage-50">1. Home</button>
+            <button type="button" data-page="academics" class="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-slateCharcoal hover:bg-sage-50">2. Academics Home</button>
+            <button type="button" data-page="level-1" class="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-slateCharcoal hover:bg-sage-50">3. Level I Academics</button>
+            <button type="button" data-page="level-2" class="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-slateCharcoal hover:bg-sage-50">4. Level II Practicum</button>
+            <button type="button" data-page="level-3" class="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-slateCharcoal hover:bg-sage-50">5. Level III Academics</button>
+            <button type="button" data-page="level-4" class="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-slateCharcoal hover:bg-sage-50">6. Level IV Practicum</button>
+            <button type="button" data-page="level-5" class="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-slateCharcoal hover:bg-sage-50">7. Level V Academics</button>
+            <button type="button" data-page="level-6" class="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-slateCharcoal hover:bg-sage-50">8. Level VI Practicum</button>
+            <button type="button" data-page="training" class="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-slateCharcoal hover:bg-sage-50">9. Training &amp; Certifications</button>
+            <button type="button" data-page="experience" class="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-slateCharcoal hover:bg-sage-50">10. Work &amp; Community Experience</button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation menu"
+        class="inline-flex items-center justify-center rounded-xl border border-sage-200 bg-white p-2.5 text-slateCharcoal lg:hidden"
+      >
+        <svg id="icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Quick-Jump Bar -->
+    <div class="border-t border-sage-200/70 bg-sage-50/80">
+      <div class="mx-auto flex max-w-6xl items-center gap-1.5 overflow-x-auto px-4 py-2 text-xs sm:px-6 lg:px-8">
+        <span class="shrink-0 font-semibold text-sage-800">Quick Jump:</span>
+        <button type="button" data-page="home" class="jump-btn shrink-0 rounded-lg px-2.5 py-1 font-medium text-slateCharcoal hover:bg-white">Home</button>
+        <button type="button" data-page="academics" class="jump-btn shrink-0 rounded-lg px-2.5 py-1 font-medium text-slateCharcoal hover:bg-white">Academics Home</button>
+        <button type="button" data-page="level-1" class="jump-btn shrink-0 rounded-lg px-2.5 py-1 font-medium text-slateCharcoal hover:bg-white">Level I</button>
+        <button type="button" data-page="level-2" class="jump-btn shrink-0 rounded-lg px-2.5 py-1 font-medium text-slateCharcoal hover:bg-white">Level II</button>
+        <button type="button" data-page="level-3" class="jump-btn shrink-0 rounded-lg px-2.5 py-1 font-medium text-slateCharcoal hover:bg-white">Level III</button>
+        <button type="button" data-page="level-4" class="jump-btn shrink-0 rounded-lg px-2.5 py-1 font-medium text-slateCharcoal hover:bg-white">Level IV</button>
+        <button type="button" data-page="level-5" class="jump-btn shrink-0 rounded-lg px-2.5 py-1 font-medium text-slateCharcoal hover:bg-white">Level V</button>
+        <button type="button" data-page="level-6" class="jump-btn shrink-0 rounded-lg px-2.5 py-1 font-medium text-slateCharcoal hover:bg-white">Level VI</button>
+        <button type="button" data-page="training" class="jump-btn shrink-0 rounded-lg px-2.5 py-1 font-medium text-slateCharcoal hover:bg-white">Certifications</button>
+        <button type="button" data-page="experience" class="jump-btn shrink-0 rounded-lg px-2.5 py-1 font-medium text-slateCharcoal hover:bg-white">Experience</button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-sage-200 bg-cream px-4 py-3 lg:hidden">
+      <nav aria-label="Mobile Pages" class="grid grid-cols-2 gap-1.5 text-sm">
+        <button type="button" data-page="home" class="rounded-xl bg-white px-3 py-2 text-left font-medium text-slateCharcoal border border-sage-200">1. Home</button>
+        <button type="button" data-page="academics" class="rounded-xl bg-white px-3 py-2 text-left font-medium text-slateCharcoal border border-sage-200">2. Academics Home</button>
+        <button type="button" data-page="level-1" class="rounded-xl bg-white px-3 py-2 text-left font-medium text-slateCharcoal border border-sage-200">3. Level I</button>
+        <button type="button" data-page="level-2" class="rounded-xl bg-white px-3 py-2 text-left font-medium text-slateCharcoal border border-sage-200">4. Level II</button>
+        <button type="button" data-page="level-3" class="rounded-xl bg-white px-3 py-2 text-left font-medium text-slateCharcoal border border-sage-200">5. Level III</button>
+        <button type="button" data-page="level-4" class="rounded-xl bg-white px-3 py-2 text-left font-medium text-slateCharcoal border border-sage-200">6. Level IV</button>
+        <button type="button" data-page="level-5" class="rounded-xl bg-white px-3 py-2 text-left font-medium text-slateCharcoal border border-sage-200">7. Level V</button>
+        <button type="button" data-page="level-6" class="rounded-xl bg-white px-3 py-2 text-left font-medium text-slateCharcoal border border-sage-200">8. Level VI</button>
+        <button type="button" data-page="training" class="rounded-xl bg-white px-3 py-2 text-left font-medium text-slateCharcoal border border-sage-200">9. Certifications</button>
+        <button type="button" data-page="experience" class="rounded-xl bg-white px-3 py-2 text-left font-medium text-slateCharcoal border border-sage-200">10. Experience</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <!-- Breadcrumbs -->
+    <nav id="breadcrumb-bar" aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-xs text-mutedSlate"></nav>
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-view space-y-12">
+      <div class="grid gap-8 rounded-3xl border border-sage-200 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12 lg:items-center">
+        <div class="space-y-5 lg:col-span-7">
+          <span class="inline-flex items-center gap-2 rounded-full bg-sage-100 px-3.5 py-1 text-xs font-semibold text-sage-800">
+            Fanshawe College CYW4 • Dean&apos;s Honour Roll (2025 &amp; 2026)
+          </span>
+          <h1 class="text-4xl font-semibold tracking-tight text-slateCharcoal sm:text-5xl">Olivia Krahn</h1>
+          <p class="text-lg font-medium text-sage-800">
+            Child &amp; Youth Care Portfolio • North Middlesex / Ailsa Craig &amp; London, Ontario
+          </p>
+          <p class="text-base leading-relaxed text-mutedSlate">
+            Welcome to my CYC portfolio mirroring all sections from my Canva portfolio. My practice is grounded in strengths-based, relationship-based, and trauma-informed care, with Level IV Practicum at 37 Frank St. Youth Centre now completed ahead of Level V classes on January 6, 2027.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <div class="inline-flex items-center gap-2 rounded-xl border border-sage-200 bg-cream px-3.5 py-2 text-xs sm:text-sm">
+              <a href="mailto:o_krahn@fanshaweonline.ca" class="font-medium text-sage-800 hover:underline">o_krahn@fanshaweonline.ca</a>
+              <button type="button" data-copy="o_krahn@fanshaweonline.ca" class="copy-btn rounded-lg bg-white px-2 py-1 text-xs font-semibold text-slateCharcoal border border-sage-200">Copy</button>
+            </div>
+            <div class="inline-flex items-center gap-2 rounded-xl border border-sage-200 bg-cream px-3.5 py-2 text-xs sm:text-sm">
+              <a href="mailto:olivia.krahn@gmail.com" class="font-medium text-sage-800 hover:underline">olivia.krahn@gmail.com</a>
+              <button type="button" data-copy="olivia.krahn@gmail.com" class="copy-btn rounded-lg bg-white px-2 py-1 text-xs font-semibold text-slateCharcoal border border-sage-200">Copy</button>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-3 rounded-2xl bg-sage-50 p-6 lg:col-span-5">
+          <h2 class="text-lg font-semibold text-slateCharcoal">6-Level Progress Map</h2>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <button type="button" data-page="level-1" class="rounded-xl border border-sage-200 bg-white p-3 text-left hover:border-sage-500"><strong>Level I</strong><br><span class="text-mutedSlate">Academics</span></button>
+            <button type="button" data-page="level-2" class="rounded-xl border border-sage-200 bg-white p-3 text-left hover:border-sage-500"><strong>Level II</strong><br><span class="text-mutedSlate">402.75 hrs</span></button>
+            <button type="button" data-page="level-3" class="rounded-xl border border-sage-200 bg-white p-3 text-left hover:border-sage-500"><strong>Level III</strong><br><span class="text-mutedSlate">Academics</span></button>
+            <button type="button" data-page="level-4" class="rounded-xl border border-sage-700 bg-sage-700 p-3 text-left text-white"><strong>Level IV</strong><br><span class="text-sage-100">Completed</span></button>
+            <button type="button" data-page="level-5" class="rounded-xl border border-sage-200 bg-white p-3 text-left hover:border-sage-500"><strong>Level V</strong><br><span class="text-mutedSlate">Jan 6, 2027</span></button>
+            <button type="button" data-page="level-6" class="rounded-xl border border-sage-200 bg-white p-3 text-left hover:border-sage-500"><strong>Level VI</strong><br><span class="text-mutedSlate">Capstone</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Links to All 10 Pages -->
+      <div>
+        <h2 class="text-2xl font-semibold text-slateCharcoal">All Portfolio Pages</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <button type="button" data-page="academics" class="rounded-2xl border border-sage-200 bg-white p-5 text-left shadow-sm hover:border-sage-500">
+            <span class="text-xs font-semibold text-sage-700">Page 2</span>
+            <h3 class="mt-1 text-lg font-semibold text-slateCharcoal">Academics Home</h3>
+            <p class="mt-1 text-xs text-mutedSlate">Levels I–VI overview, GPA &amp; Dean&apos;s Honour Roll 2025 &amp; 2026.</p>
+          </button>
+          <button type="button" data-page="level-4" class="rounded-2xl border border-sage-200 bg-white p-5 text-left shadow-sm hover:border-sage-500">
+            <span class="text-xs font-semibold text-sage-700">Page 6</span>
+            <h3 class="mt-1 text-lg font-semibold text-slateCharcoal">Level IV Practicum</h3>
+            <p class="mt-1 text-xs text-mutedSlate">37 Frank St. Youth Centre, interactive CLO 1–8 explorer &amp; CNOY 2027.</p>
+          </button>
+          <button type="button" data-page="training" class="rounded-2xl border border-sage-200 bg-white p-5 text-left shadow-sm hover:border-sage-500">
+            <span class="text-xs font-semibold text-sage-700">Page 9</span>
+            <h3 class="mt-1 text-lg font-semibold text-slateCharcoal">Training &amp; Certifications</h3>
+            <p class="mt-1 text-xs text-mutedSlate">CPR/First Aid, SMG, Anxiety, Overwhelmed &amp; TVIC reflections.</p>
+          </button>
+          <button type="button" data-page="experience" class="rounded-2xl border border-sage-200 bg-white p-5 text-left shadow-sm hover:border-sage-500">
+            <span class="text-xs font-semibold text-sage-700">Page 10</span>
+            <h3 class="mt-1 text-lg font-semibold text-slateCharcoal">Work &amp; Community Experience</h3>
+            <p class="mt-1 text-xs text-mutedSlate">37 Frank Youth Centre, No Frills #3117 &amp; Clovermead Adventure Farm.</p>
+          </button>
+          <button type="button" data-page="level-5" class="rounded-2xl border border-sage-200 bg-white p-5 text-left shadow-sm hover:border-sage-500">
+            <span class="text-xs font-semibold text-sage-700">Page 7</span>
+            <h3 class="mt-1 text-lg font-semibold text-slateCharcoal">Level V Academics</h3>
+            <p class="mt-1 text-xs text-mutedSlate">7 upcoming courses starting January 6, 2027.</p>
+          </button>
+          <button type="button" data-page="level-6" class="rounded-2xl border border-sage-200 bg-white p-5 text-left shadow-sm hover:border-sage-500">
+            <span class="text-xs font-semibold text-sage-700">Page 8</span>
+            <h3 class="mt-1 text-lg font-semibold text-slateCharcoal">Level VI Practicum</h3>
+            <p class="mt-1 text-xs text-mutedSlate">Capstone consolidation, VSC &amp; transition readiness.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Certifications & Reflections Summary -->
+      <div class="rounded-3xl border border-sage-200 bg-sage-50/80 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-semibold text-slateCharcoal">Certifications &amp; Reflections Summary</h2>
+            <p class="mt-1 text-sm text-mutedSlate">CPR/First Aid • SMG Crisis Intervention • Managing Anxiety • Managing Overwhelm • TVIC Foundations</p>
+          </div>
+          <button type="button" data-page="training" class="rounded-xl bg-sage-700 px-4 py-2 text-xs font-semibold text-white hover:bg-sage-800">
+            Open Full Reflections →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: ACADEMICS HOME -->
+    <section id="page-academics" class="page-view hidden space-y-8">
+      <div class="rounded-3xl border border-sage-200 bg-white p-6 sm:p-8">
+        <h1 class="text-3xl font-semibold text-slateCharcoal sm:text-4xl">Academics Home</h1>
+        <p class="mt-3 text-base text-mutedSlate">
+          Overview of Olivia Krahn&apos;s academic journey across Levels I–VI at Fanshawe College. Recognized on the <strong>Dean&apos;s Honour Roll (2025 &amp; 2026)</strong> with strong standing across relational, clinical, and field-readiness coursework.
+        </p>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl bg-sage-50 p-4">
+            <p class="text-xs font-semibold text-sage-700">Honours Recognition</p>
+            <p class="mt-1 text-lg font-semibold text-slateCharcoal">Dean&apos;s Honour Roll (2025 &amp; 2026)</p>
+          </div>
+          <div class="rounded-2xl bg-sage-50 p-4">
+            <p class="text-xs font-semibold text-sage-700">Practicum Hours</p>
+            <p class="mt-1 text-lg font-semibold text-slateCharcoal">Level II (402.75 hrs) &amp; Level IV Done</p>
+          </div>
+          <div class="rounded-2xl bg-sage-50 p-4">
+            <p class="text-xs font-semibold text-sage-700">Next Term</p>
+            <p class="mt-1 text-lg font-semibold text-slateCharcoal">Level V • Jan 6, 2027</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <button type="button" data-page="level-1" class="rounded-2xl border border-sage-200 bg-white p-5 text-left hover:border-sage-500"><strong>Level I Academics</strong><p class="mt-1 text-xs text-mutedSlate">6 foundational courses &amp; artifacts</p></button>
+        <button type="button" data-page="level-2" class="rounded-2xl border border-sage-200 bg-white p-5 text-left hover:border-sage-500"><strong>Level II Practicum</strong><p class="mt-1 text-xs text-mutedSlate">Hillcrest Public School • 8 CLOs</p></button>
+        <button type="button" data-page="level-3" class="rounded-2xl border border-sage-200 bg-white p-5 text-left hover:border-sage-500"><strong>Level III Academics</strong><p class="mt-1 text-xs text-mutedSlate">6 applied courses &amp; ODD resource</p></button>
+        <button type="button" data-page="level-4" class="rounded-2xl border border-sage-200 bg-white p-5 text-left hover:border-sage-500"><strong>Level IV Practicum</strong><p class="mt-1 text-xs text-mutedSlate">37 Frank St. Youth Centre • Completed</p></button>
+        <button type="button" data-page="level-5" class="rounded-2xl border border-sage-200 bg-white p-5 text-left hover:border-sage-500"><strong>Level V Academics</strong><p class="mt-1 text-xs text-mutedSlate">7 courses starting Jan 6, 2027</p></button>
+        <button type="button" data-page="level-6" class="rounded-2xl border border-sage-200 bg-white p-5 text-left hover:border-sage-500"><strong>Level VI Practicum</strong><p class="mt-1 text-xs text-mutedSlate">Capstone &amp; transition readiness</p></button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: LEVEL I ACADEMICS -->
+    <section id="page-level-1" class="page-view hidden space-y-6">
+      <div class="rounded-3xl border border-sage-200 bg-white p-6 sm:p-8">
+        <h1 class="text-3xl font-semibold text-slateCharcoal sm:text-4xl">Level I Academics</h1>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Therapeutic Programming</h2><p class="mt-1 text-sm text-mutedSlate">Designing intentional, inclusive activities tailored to developmental and sensory needs.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">CYC Skills and Interventions</h2><p class="mt-1 text-sm text-mutedSlate">Foundational rapport building, active listening, and ethical boundaries.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">CYC Relational Practice</h2><p class="mt-1 text-sm text-mutedSlate">Using presence, attunement, and co-regulation in everyday spaces.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Diversity in CYC Practice</h2><p class="mt-1 text-sm text-mutedSlate">Anti-oppressive awareness, cultural humility, and equitable access.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Child Development</h2><p class="mt-1 text-sm text-mutedSlate">Cognitive, emotional, and social milestones across childhood.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Professional Practice: Field Readiness</h2><p class="mt-1 text-sm text-mutedSlate">Confidentiality, duty to report, and placement preparation.</p></div>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="https://www.canva.com/d/e7nxyEuLUKQmrXa" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-sage-700 px-4 py-2.5 text-xs font-semibold text-white">Activity Analysis Booklet ↗</a>
+          <a href="https://www.canva.com/d/e7nxyEuLUKQmrXa" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-sage-200 bg-cream px-4 py-2.5 text-xs font-semibold text-slateCharcoal">Vision Board Slideshow ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: LEVEL II PRACTICUM -->
+    <section id="page-level-2" class="page-view hidden space-y-6">
+      <div class="rounded-3xl border border-sage-200 bg-white p-6 sm:p-8">
+        <h1 class="text-3xl font-semibold text-slateCharcoal sm:text-4xl">Level II Practicum — Hillcrest Public School</h1>
+        <p class="mt-2 text-sm font-medium text-sage-700">402.75 Hours • Grade 7 &amp; Elementary Student Support</p>
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          <div class="rounded-2xl bg-cream p-4 text-sm"><strong>CLO 1–2:</strong> Welcoming routines &amp; strengths-based check-ins.</div>
+          <div class="rounded-2xl bg-cream p-4 text-sm"><strong>CLO 3–4:</strong> Adaptive classroom supports &amp; clear documentation.</div>
+          <div class="rounded-2xl bg-cream p-4 text-sm"><strong>CLO 5–6:</strong> Safe de-escalation &amp; teacher/family alignment.</div>
+          <div class="rounded-2xl bg-cream p-4 text-sm"><strong>CLO 7–8:</strong> Multidisciplinary teamwork &amp; reflective growth.</div>
+        </div>
+        <p class="mt-6 rounded-2xl bg-sage-50 p-4 text-sm text-mutedSlate">
+          <strong>Overall Growth:</strong> Built foundational confidence in school-based CYC practice, transitioning smoothly into community youth work at 37 Frank St. Youth Centre.
+        </p>
+      </div>
+    </section>
+
+    <!-- PAGE 5: LEVEL III ACADEMICS -->
+    <section id="page-level-3" class="page-view hidden space-y-6">
+      <div class="rounded-3xl border border-sage-200 bg-white p-6 sm:p-8">
+        <h1 class="text-3xl font-semibold text-slateCharcoal sm:text-4xl">Level III Academics</h1>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Adolescent Development</h2><p class="mt-1 text-sm text-mutedSlate">Identity formation, peer systems, and autonomy in youth.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Documentation &amp; Legislation</h2><p class="mt-1 text-sm text-mutedSlate">Objective reporting, privacy standards, and statutory frameworks.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Counselling Skills for CYC Practice</h2><p class="mt-1 text-sm text-mutedSlate">Solution-focused questioning, motivational framing, and boundaries.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Professional Identity: Field Practice</h2><p class="mt-1 text-sm text-mutedSlate">Ethical supervision, values alignment, and reflective habits.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Mental Health Literacy</h2><p class="mt-1 text-sm text-mutedSlate">Youth mental health presentations, stigma reduction, and pathways.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">CYC Relational Practice-Adv.</h2><p class="mt-1 text-sm text-mutedSlate">Navigating complex relational dynamics and repair.</p></div>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="https://www.canva.com/d/e7nxyEuLUKQmrXa" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-sage-700 px-4 py-2.5 text-xs font-semibold text-white">Mental Health Resource Presentation: ODD ↗</a>
+          <a href="https://www.canva.com/d/e7nxyEuLUKQmrXa" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-sage-200 bg-cream px-4 py-2.5 text-xs font-semibold text-slateCharcoal">Activity Analysis Booklet ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: LEVEL IV PRACTICUM -->
+    <section id="page-level-4" class="page-view hidden space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sage-200 bg-white p-6 sm:p-8">
+        <div>
+          <span class="rounded-full bg-sage-700 px-3 py-1 text-xs font-semibold text-white">Completed</span>
+          <h1 class="mt-3 text-3xl font-semibold text-slateCharcoal sm:text-4xl">Level IV Practicum — 37 Frank St. Youth Centre</h1>
+          <p class="mt-2 text-sm text-mutedSlate">Sept 9 – Dec 11, 2026 • Fanshawe Supervisor: <strong>Lori Gower</strong> • Placement Supervisor: <strong>Josina Pranger</strong></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://www.canva.com/d/e7nxyEuLUKQmrXa" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-sage-200 bg-cream px-4 py-2.5 text-xs font-semibold text-slateCharcoal">Final Self Assessment Level 4 ↗</a>
+          <a href="https://www.canva.com/d/e7nxyEuLUKQmrXa" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-sage-700 px-4 py-2.5 text-xs font-semibold text-white">CNOY 2027 Charity Brochure ↗</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-2xl font-semibold text-slateCharcoal">Interactive CLO 1–8 Explorer</h2>
+          <button type="button" id="clo-all-btn" class="rounded-xl border border-sage-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slateCharcoal hover:bg-sage-50">View All 8 CLOs</button>
+        </div>
+        <div id="clo-tabs" role="tablist" aria-label="Level IV CLOs" class="mt-4 flex flex-wrap gap-2"></div>
+        <div id="clo-detail" class="mt-5 rounded-3xl border border-sage-200 bg-white p-6 shadow-sm"></div>
+        <div id="clo-all-grid" class="mt-5 hidden grid-cols-1 gap-4 md:grid-cols-2"></div>
+      </div>
+
+      <div class="rounded-3xl border border-sage-200 bg-sage-50/80 p-6 sm:p-8">
+        <h2 class="text-2xl font-semibold text-slateCharcoal">Looking Back &amp; Moving Forward</h2>
+        <p class="mt-2 text-sm leading-relaxed text-mutedSlate">
+          Completed Level IV at 37 Frank St. Youth Centre with deeper confidence in drop-in hospitality, boundaries, documentation, and CNOY 2027 community outreach. Returning to Level V classes on January 6, 2027.
+        </p>
+      </div>
+    </section>
+
+    <!-- PAGE 7: LEVEL V ACADEMICS -->
+    <section id="page-level-5" class="page-view hidden space-y-6">
+      <div class="rounded-3xl border border-sage-200 bg-white p-6 sm:p-8">
+        <h1 class="text-3xl font-semibold text-slateCharcoal sm:text-4xl">Level V Academics</h1>
+        <p class="mt-2 text-sm font-medium text-sage-700">Upcoming Term • Begins January 6, 2027</p>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Addictions, Drugs &amp; Wellness</h2><p class="mt-1 text-sm text-mutedSlate">Harm reduction, substance literacy, and holistic youth wellbeing.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">CYC Career Readiness</h2><p class="mt-1 text-sm text-mutedSlate">Professional portfolios, interviewing, and sector pathways.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Family Dynamics</h2><p class="mt-1 text-sm text-mutedSlate">Systems theory, caregiver engagement, and strengths-based support.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Child Abuse and Neglect</h2><p class="mt-1 text-sm text-mutedSlate">Recognition, protective responses, and trauma-informed advocacy.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Theoretical Framework in CYC Practice</h2><p class="mt-1 text-sm text-mutedSlate">Integrating ecological, attachment, and critical frameworks.</p></div>
+          <div class="rounded-2xl bg-cream p-4"><h2 class="font-semibold text-slateCharcoal">Facilitating Group Work</h2><p class="mt-1 text-sm text-mutedSlate">Group stages, safety agreements, and co-facilitation.</p></div>
+          <div class="rounded-2xl bg-cream p-4 md:col-span-2"><h2 class="font-semibold text-slateCharcoal">Adv. Counselling Skills for CYC Practice</h2><p class="mt-1 text-sm text-mutedSlate">Collaborative goal setting, crisis-informed dialogue, and reflection.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 8: LEVEL VI PRACTICUM -->
+    <section id="page-level-6" class="page-view hidden space-y-6">
+      <div class="rounded-3xl border border-sage-200 bg-white p-6 sm:p-8">
+        <h1 class="text-3xl font-semibold text-slateCharcoal sm:text-4xl">Level VI Practicum — Capstone &amp; Transition</h1>
+        <p class="mt-3 text-base text-mutedSlate">
+          Culminating field consolidation integrating autonomous intervention planning, advocacy, and interdisciplinary collaboration.
+        </p>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl bg-cream p-5">
+            <h2 class="font-semibold text-slateCharcoal">VSC &amp; Readiness Requirements</h2>
+            <p class="mt-1 text-sm text-mutedSlate">Vulnerable Sector Check renewal, CPR/First Aid &amp; SMG currency, immunization records, and updated portfolio reflections.</p>
+          </div>
+          <div class="rounded-2xl bg-sage-50 p-5">
+            <h2 class="font-semibold text-slateCharcoal">Next Steps</h2>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button type="button" data-page="level-5" class="rounded-xl bg-sage-700 px-3.5 py-2 text-xs font-semibold text-white">Review Level V Academics</button>
+              <button type="button" data-page="academics" class="rounded-xl border border-sage-200 bg-white px-3.5 py-2 text-xs font-semibold text-slateCharcoal">Back to Academics Home</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 9: TRAINING & CERTIFICATIONS -->
+    <section id="page-training" class="page-view hidden space-y-6">
+      <div class="rounded-3xl border border-sage-200 bg-white p-6 sm:p-8">
+        <h1 class="text-3xl font-semibold text-slateCharcoal sm:text-4xl">Training &amp; Certifications</h1>
+        <p class="mt-2 text-sm text-mutedSlate">Select any certification to expand Olivia&apos;s reflective takeaway.</p>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <article class="rounded-2xl border border-sage-200 bg-cream p-5">
+            <h2 class="font-semibold text-slateCharcoal">CPR / First Aid</h2>
+            <button type="button" aria-expanded="false" class="cert-toggle mt-2 text-xs font-semibold text-sage-800 hover:underline">Read reflection +</button>
+            <p class="cert-panel mt-2 hidden rounded-xl bg-white p-3 text-xs text-mutedSlate">Prepares me to respond calmly to medical emergencies, maintain scene safety, and protect youth dignity.</p>
+          </article>
+          <article class="rounded-2xl border border-sage-200 bg-cream p-5">
+            <h2 class="font-semibold text-slateCharcoal">SMG Crisis Intervention Training</h2>
+            <button type="button" aria-expanded="false" class="cert-toggle mt-2 text-xs font-semibold text-sage-800 hover:underline">Read reflection +</button>
+            <p class="cert-panel mt-2 hidden rounded-xl bg-white p-3 text-xs text-mutedSlate">Reinforces non-judgmental de-escalation, early cues, safe stances, and collaborative debriefing.</p>
+          </article>
+          <article class="rounded-2xl border border-sage-200 bg-cream p-5">
+            <h2 class="font-semibold text-slateCharcoal">Managing Anxiety in the Workplace</h2>
+            <button type="button" aria-expanded="false" class="cert-toggle mt-2 text-xs font-semibold text-sage-800 hover:underline">Read reflection +</button>
+            <p class="cert-panel mt-2 hidden rounded-xl bg-white p-3 text-xs text-mutedSlate">Supports proactive grounding, realistic pacing, and open check-ins with supervisors.</p>
+          </article>
+          <article class="rounded-2xl border border-sage-200 bg-cream p-5">
+            <h2 class="font-semibold text-slateCharcoal">How to Manage Feeling Overwhelmed</h2>
+            <button type="button" aria-expanded="false" class="cert-toggle mt-2 text-xs font-semibold text-sage-800 hover:underline">Read reflection +</button>
+            <p class="cert-panel mt-2 hidden rounded-xl bg-white p-3 text-xs text-mutedSlate">Helps prioritize urgent safety needs, ask for team backup early, and protect energy.</p>
+          </article>
+          <article class="rounded-2xl border border-sage-200 bg-cream p-5 md:col-span-2">
+            <h2 class="font-semibold text-slateCharcoal">Trauma &amp; Violence Informed Care Foundations</h2>
+            <button type="button" aria-expanded="false" class="cert-toggle mt-2 text-xs font-semibold text-sage-800 hover:underline">Read reflection +</button>
+            <p class="cert-panel mt-2 hidden rounded-xl bg-white p-3 text-xs text-mutedSlate">Anchors every interaction in emotional safety, choice, collaboration, and understanding survival responses.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 10: WORK & COMMUNITY EXPERIENCE -->
+    <section id="page-experience" class="page-view hidden space-y-6">
+      <div class="rounded-3xl border border-sage-200 bg-white p-6 sm:p-8">
+        <h1 class="text-3xl font-semibold text-slateCharcoal sm:text-4xl">Work &amp; Community Experience</h1>
+        <div class="mt-6 grid gap-5 md:grid-cols-3">
+          <article class="rounded-2xl border border-sage-200 bg-cream p-5">
+            <span class="text-xs font-semibold text-sage-700">Strathroy, ON</span>
+            <h2 class="mt-1 text-lg font-semibold text-slateCharcoal">37 Frank Youth Centre &amp; CNOY 2027</h2>
+            <p class="mt-2 text-sm text-mutedSlate">Completed Level IV placement (Sept–Dec 2026) leading drop-in care, meals, programming, and Coldest Night of the Year 2027 outreach.</p>
+          </article>
+          <article class="rounded-2xl border border-sage-200 bg-cream p-5">
+            <span class="text-xs font-semibold text-sage-700">London, ON</span>
+            <h2 class="mt-1 text-lg font-semibold text-slateCharcoal">No Frills #3117</h2>
+            <p class="mt-2 text-sm text-mutedSlate">Reliable customer service, teamwork, and schedule balance alongside CYC studies and placements.</p>
+          </article>
+          <article class="rounded-2xl border border-sage-200 bg-cream p-5">
+            <span class="text-xs font-semibold text-sage-700">Aylmer, ON</span>
+            <h2 class="mt-1 text-lg font-semibold text-slateCharcoal">Clovermead Adventure Farm</h2>
+            <p class="mt-2 text-sm text-mutedSlate">Welcoming guests, admission booth operations, and family-friendly seasonal hospitality.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shared Inquiry Form -->
+    <section id="contact" class="mt-12 rounded-3xl border border-sage-200 bg-white p-6 shadow-sm sm:p-8">
+      <h2 class="text-2xl font-semibold text-slateCharcoal">Inquiry &amp; Contact Form</h2>
+      <form id="inquiry-form" novalidate class="mt-4 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="name" class="block text-xs font-semibold text-slateCharcoal">Your Name *</label>
+          <input id="name" name="name" type="text" required class="mt-1 w-full rounded-xl border border-sage-200 bg-cream px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label for="email" class="block text-xs font-semibold text-slateCharcoal">Email Address *</label>
+          <input id="email" name="email" type="email" required class="mt-1 w-full rounded-xl border border-sage-200 bg-cream px-3.5 py-2.5 text-sm" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="message" class="block text-xs font-semibold text-slateCharcoal">Message *</label>
+          <textarea id="message" name="message" rows="3" required class="mt-1 w-full rounded-xl border border-sage-200 bg-cream px-3.5 py-2.5 text-sm"></textarea>
+        </div>
+        <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+          <span id="form-status" class="text-xs text-mutedSlate">Validated locally with toast feedback.</span>
+          <button type="submit" class="rounded-xl bg-sage-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-800">Send Inquiry</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="mt-14 border-t border-sage-200 bg-white py-6 text-center text-xs text-mutedSlate">
+    Olivia Krahn — CYC Portfolio • Fanshawe College CYW4 • © 2025–2027
+  </footer>
+
+  <script>
+    (function () {
+      const PAGES = {
+        'home': 'Home',
+        'academics': 'Academics Home',
+        'level-1': 'Level I Academics',
+        'level-2': 'Level II Practicum',
+        'level-3': 'Level III Academics',
+        'level-4': 'Level IV Practicum',
+        'level-5': 'Level V Academics',
+        'level-6': 'Level VI Practicum',
+        'training': 'Training & Certifications',
+        'experience': 'Work & Community Experience',
+      };
+
+      const CLOS = [
+        { id: 1, title: 'CLO 1: Therapeutic & Relational Environments', whereWasI: 'Focused on warm greetings during early drop-in shifts.', whereAmI: 'Co-creating calm, welcoming spaces across kitchen, lounge, and games.', challenges: 'Balancing loud group energy with quiet check-ins.', feelings: 'Grounded and attentive.', plan: 'Expand sensory-friendly stations in Level V/VI.' },
+        { id: 2, title: 'CLO 2: Strengths-Based Assessment & Planning', whereWasI: 'Relied on supervisor prompts to spot strengths.', whereAmI: 'Noticing youth strengths and leadership naturally.', challenges: 'Avoiding assumptions when youth guard boundaries.', feelings: 'Encouraged.', plan: 'Pair observations with structured goal maps.' },
+        { id: 3, title: 'CLO 3: Evidence-Informed Interventions', whereWasI: 'Used scripted prompts from class.', whereAmI: 'Adapting activities flexibly to regulation cues.', challenges: 'Pivoting when plans lose traction.', feelings: 'Resilient.', plan: 'Build a low-prep trauma-informed toolkit.' },
+        { id: 4, title: 'CLO 4: Professional Documentation & Privacy', whereWasI: 'Double-checked phrasing for objectivity.', whereAmI: 'Writing timely, strengths-based notes.', challenges: 'Summarizing busy shifts concisely.', feelings: 'Confident.', plan: 'Refine capstone documentation habits.' },
+        { id: 5, title: 'CLO 5: Safety, De-Escalation & Ethics', whereWasI: 'Anticipated conflict cautiously.', whereAmI: 'Using calm boundaries and early consultation.', challenges: 'Staying steady during boundary testing.', feelings: 'Supported.', plan: 'Maintain SMG refreshers and debriefs.' },
+        { id: 6, title: 'CLO 6: Family & Community Partnerships', whereWasI: 'Familiar mostly with school outreach.', whereAmI: 'Supporting brochures and CNOY 2027 outreach.', challenges: 'Explaining impact clearly to partners.', feelings: 'Energized.', plan: 'Expand local resource navigation.' },
+        { id: 7, title: 'CLO 7: Interprofessional & Volunteer Teamwork', whereWasI: 'Focused on individual tasks first.', whereAmI: 'Coordinating with volunteers, Josina & Lori.', challenges: 'Aligning shifting schedules.', feelings: 'Collaborative.', plan: 'Use brief pre-shift huddles.' },
+        { id: 8, title: 'CLO 8: Reflective Practice & Growth', whereWasI: 'Self-critical after tough shifts.', whereAmI: 'Using feedback for steady growth.', challenges: 'Protecting rest alongside school/work.', feelings: 'Ready for Level V.', plan: 'Keep intentional boundaries.' },
+      ];
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-4');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-4');
+        }, 2200);
+      }
+
+      const breadcrumbEl = document.getElementById('breadcrumb-bar');
+      function renderBreadcrumbs(pageId) {
+        if (!breadcrumbEl) return;
+        const label = PAGES[pageId] || 'Home';
+        const isLevel = pageId.startsWith('level-');
+        breadcrumbEl.innerHTML = isLevel
+          ? `<button type="button" data-page="home" class="hover:underline">Home</button><span>/</span><button type="button" data-page="academics" class="hover:underline">Academics Home</button><span>/</span><span class="font-semibold text-slateCharcoal">${label}</span>`
+          : `<button type="button" data-page="home" class="hover:underline">Home</button><span>/</span><span class="font-semibold text-slateCharcoal">${label}</span>`;
+        breadcrumbEl.querySelectorAll('[data-page]').forEach((btn) => {
+          btn.addEventListener('click', () => navigateTo(btn.getAttribute('data-page'), true));
+        });
+      }
+
+      function navigateTo(pageId, updateHash) {
+        const target = PAGES[pageId] ? pageId : 'home';
+        document.querySelectorAll('.page-view').forEach((sec) => {
+          sec.classList.toggle('hidden', sec.id !== `page-${target}`);
+        });
+        document.querySelectorAll('.nav-page-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-page') === target;
+          btn.classList.toggle('bg-sage-100', active);
+          btn.classList.toggle('text-sage-800', active);
+          btn.classList.toggle('font-semibold', active);
+        });
+        document.querySelectorAll('.jump-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-page') === target;
+          btn.classList.toggle('bg-sage-700', active);
+          btn.classList.toggle('text-white', active);
+        });
+        renderBreadcrumbs(target);
+        if (updateHash) {
+          window.location.hash = `#${target}`;
+        }
+        const dropdown = document.getElementById('pages-dropdown');
+        if (dropdown) dropdown.classList.add('hidden');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-page]').forEach((btn) => {
+        btn.addEventListener('click', () => navigateTo(btn.getAttribute('data-page'), true));
+      });
+
+      const dropdownBtn = document.getElementById('pages-dropdown-btn');
+      const dropdown = document.getElementById('pages-dropdown');
+      if (dropdownBtn && dropdown) {
+        dropdownBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = dropdown.classList.toggle('hidden');
+          dropdownBtn.setAttribute('aria-expanded', String(!open));
+        });
+        document.addEventListener('click', () => dropdown.classList.add('hidden'));
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+          mobileMenu.classList.toggle('hidden', expanded);
+        });
+      }
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-copy') || '';
+          try {
+            const input = document.createElement('input');
+            input.value = val;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+            showToast(`Copied ${val}`);
+          } catch (e) {
+            showToast('Select email to copy');
+          }
+        });
+      });
+
+      document.querySelectorAll('.cert-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const panel = btn.nextElementSibling;
+          btn.setAttribute('aria-expanded', String(!expanded));
+          if (panel) panel.classList.toggle('hidden', expanded);
+          btn.textContent = expanded ? 'Read reflection +' : 'Hide reflection −';
+        });
+      });
+
+      // CLO Explorer
+      const cloTabs = document.getElementById('clo-tabs');
+      const cloDetail = document.getElementById('clo-detail');
+      const cloAllGrid = document.getElementById('clo-all-grid');
+      const cloAllBtn = document.getElementById('clo-all-btn');
+      let allClos = false;
+
+      function cloMarkup(c) {
+        return `
+          <article class="rounded-2xl border border-sage-200 bg-white p-5">
+            <h3 class="text-lg font-semibold text-slateCharcoal">${c.title}</h3>
+            <div class="mt-3 grid gap-2.5 text-xs sm:grid-cols-2">
+              <div class="rounded-xl bg-cream p-3"><strong>Where Was I?</strong><p class="mt-1 text-mutedSlate">${c.whereWasI}</p></div>
+              <div class="rounded-xl bg-cream p-3"><strong>Where Am I?</strong><p class="mt-1 text-mutedSlate">${c.whereAmI}</p></div>
+              <div class="rounded-xl bg-cream p-3"><strong>Learning Moments &amp; Challenges</strong><p class="mt-1 text-mutedSlate">${c.challenges}</p></div>
+              <div class="rounded-xl bg-cream p-3"><strong>My Feelings</strong><p class="mt-1 text-mutedSlate">${c.feelings}</p></div>
+            </div>
+            <div class="mt-2.5 rounded-xl bg-sage-50 p-3 text-xs"><strong class="text-sage-800">Plan to Level Up:</strong> <span class="text-mutedSlate">${c.plan}</span></div>
+          </article>
+        `;
+      }
+
+      function selectClo(i) {
+        allClos = false;
+        if (cloAllGrid) cloAllGrid.classList.add('hidden');
+        if (cloDetail) {
+          cloDetail.classList.remove('hidden');
+          cloDetail.innerHTML = cloMarkup(CLOS[i]);
+        }
+        if (cloTabs) {
+          cloTabs.querySelectorAll('button').forEach((b, idx) => {
+            b.className = idx === i
+              ? 'rounded-xl bg-sage-700 px-3 py-1.5 text-xs font-semibold text-white'
+              : 'rounded-xl border border-sage-200 bg-white px-3 py-1.5 text-xs font-semibold text-slateCharcoal';
+          });
+        }
+      }
+
+      if (cloTabs) {
+        CLOS.forEach((c, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = `CLO ${c.id}`;
+          b.addEventListener('click', () => selectClo(i));
+          cloTabs.appendChild(b);
+        });
+        selectClo(0);
+      }
+
+      if (cloAllBtn && cloAllGrid && cloDetail) {
+        cloAllBtn.addEventListener('click', () => {
+          allClos = !allClos;
+          cloAllGrid.classList.toggle('hidden', !allClos);
+          cloDetail.classList.toggle('hidden', allClos);
+          if (allClos) cloAllGrid.innerHTML = CLOS.map(cloMarkup).join('');
+          cloAllBtn.textContent = allClos ? 'Single CLO Explorer' : 'View All 8 CLOs';
+        });
+      }
+
+      // Form validation & toast
+      const form = document.getElementById('inquiry-form');
+      const statusEl = document.getElementById('form-status');
+      if (form && statusEl) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = form.name.value.trim();
+          const email = form.email.value.trim();
+          const msg = form.message.value.trim();
+          if (!name || !email || !msg) {
+            statusEl.textContent = 'Please complete Name, Email, and Message.';
+            statusEl.className = 'text-xs font-semibold text-red-700';
+            showToast('Please complete all required fields.');
+            return;
+          }
+          statusEl.textContent = `Inquiry prepared for ${name} (${email}).`;
+          statusEl.className = 'text-xs font-semibold text-sage-800';
+          showToast('Inquiry validated & saved locally.');
+          form.reset();
+        });
+      }
+
+      window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.replace('#', '');
+        if (PAGES[hash]) navigateTo(hash, false);
+      });
+
+      const initialHash = window.location.hash.replace('#', '');
+      navigateTo(PAGES[initialHash] ? initialHash : 'home', false);
+    })();
+  </script>
+</body>
+</html>
