@@ -1,21 +1,38 @@
-<script>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olivia Krahn — Child &amp; Youth Care Portfolio</title>
+
+  <!-- Fonts: Fraunces (editorial headings) & Inter (clean UI/body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            cream: '#F8F5FC',
-            creamAlt: '#EFE9F7',
+            cream: '#F7F5F0',
+            creamAlt: '#EFECE4',
             sage: {
-              50: '#F5F0FA',
-              100: '#EAE0F7',
-              200: '#D2C0EC',
-              500: '#8B66C9',
-              600: '#724BB5',
-              700: '#5B369B',
-              800: '#432578',
+              50: '#F2F6F4',
+              100: '#E6EFE9',
+              200: '#C8D8CE',
+              500: '#7A9A87',
+              600: '#648571',
+              700: '#4E6B5A',
+              800: '#395043',
             },
-            slateCharcoal: '#241B35',
-            mutedSlate: '#584B6E',
+            slateCharcoal: '#24302B',
+            mutedSlate: '#52605A',
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -28,18 +45,61 @@
 
   <style>
     body {
-      background-color: #F8F5FC;
-      color: #241B35;
+      background-color: #F7F5F0;
+      color: #24302B;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
     h1, h2, h3, .font-editorial {
       font-family: 'Fraunces', Georgia, serif;
     }
     :focus-visible {
-      outline: 2px solid #5B369B;
+      outline: 2px solid #4E6B5A;
       outline-offset: 2px;
     }
   </style>
+</head>
+<body class="antialiased selection:bg-sage-200 selection:text-slateCharcoal">
+  <!-- Skip Link -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-sage-700 focus:px-4 py-2.5 text-sm font-medium text-white"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Toast Feedback -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed right-4 bottom-4 z-50 translate-y-4 rounded-2xl border border-sage-200 bg-slateCharcoal px-4 py-3 text-sm font-medium text-cream opacity-0 shadow-lg transition duration-200"
+  ></div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-sage-200/80 bg-cream/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <button
+        type="button"
+        data-page="home"
+        class="flex items-center gap-2.5 rounded-xl py-1 pr-2 text-left"
+      >
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage-700 text-sm font-semibold text-cream">
+          OK
+        </span>
+        <div class="leading-tight">
+          <span class="block text-sm font-semibold text-slateCharcoal">Olivia Krahn</span>
+          <span class="block text-xs text-mutedSlate">CYC Portfolio</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary" class="hidden items-center gap-1 lg:flex">
+        <button type="button" data-page="home" class="nav-page-btn rounded-xl px-3 py-2 text-sm font-medium text-mutedSlate transition hover:bg-sage-100 hover:text-slateCharcoal">Home</button>
+        <button type="button" data-page="academics" class="nav-page-btn rounded-xl px-3 py-2 text-sm font-medium text-mutedSlate transition hover:bg-sage-100 hover:text-slateCharcoal">Academics</button>
+        <button type="button" data-page="level-4" class="nav-page-btn rounded-xl px-3 py-2 text-sm font-medium text-mutedSlate transition hover:bg-sage-100 hover:text-slateCharcoal">Level IV Practicum</button>
+        <button type="button" data-page="training" class="nav-page-btn rounded-xl px-3 py-2 text-sm font-medium text-mutedSlate transition hover:bg-sage-100 hover:text-slateCharcoal">Certifications</button>
+        <button type="button" data-page="experience" class="nav-page-btn rounded-xl px-3 py-2 text-sm font-medium text-mutedSlate transition hover:bg-sage-100 hover:text-slateCharcoal">Work &amp; Community</button>
+
         <!-- Pages Dropdown -->
         <div class="relative ml-1">
           <button
